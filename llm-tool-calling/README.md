@@ -65,6 +65,27 @@ All scripts share one neutral format, so they chain together:
 `parameters` is standard JSON Schema. `source` is informational and is dropped on export.
 
 
+## Writing Functions That Generate Good Schemas
 
+```python
+def get_weather(city: str, unit: Literal["celsius", "fahrenheit"] = "celsius") -> str:
+    """Get the current weather for a city.
 
+    Args:
+        city: City name, for example "Paris".
+        unit: Temperature unit to report in.
+    """
 ```
+
+- The first paragraph of the docstring becomes the tool description. Make it say what the tool does and when to use it.
+- Describe every parameter under `Args:` (or with `:param name:`). Missing ones are flagged by the linter.
+- A parameter with no default is **required**. `Optional[str]` alone does not make it optional; give it a default.
+- Use `Literal[...]` or an `Enum` to list the allowed values.
+
+## Notes
+
+- **schema_from_function.py** imports your module, which runs its top-level code. Only use it on code you trust. Use `ast_tool_scanner.py` when you want to inspect code without running it.
+- **ast_tool_scanner.py** understands Enums defined in the same file; other custom classes are left unconstrained and reported as warnings. It skips tests, `__init__.py`, virtual environments and build folders by default (change with `--exclude`).
+- **manifest_exporter.py** field names are checked against the official Anthropic and OpenAI SDK type definitions, but the exports have not been sent to the live APIs. Provider requirements change, so confirm them in each provider's current documentation. Local servers such as Ollama, vLLM and LM Studio generally accept the `openai` format.
+- **manifest_linter.py** exits `1` on errors or breaking changes (and on warnings with `--fail-on-warnings`), so it can gate a CI pipeline.
+- **tool_call_dispatcher.py** only runs functions that are both in the manifest and public (no leading underscore) in your module. It runs calls one at a time with no timeout, so add limits for slow or risky tools. Importing your tools module runs its top-level code.
