@@ -21,7 +21,7 @@ Take the ~boring~ simple automation scripts you already have (file mover, CSV su
 | `csv_profiler_agent.py` | Answers plain-English questions about a CSV by having a model write pandas code, checking it, and running it in a limited subprocess. |
 | `log_root_cause_analyzer.py` | Clusters error messages in a log, orders them by onset, and summarizes the likely root cause. Optional webhook alert and exit status 2. |
 | `smart_value_normalizer.py` | Standardizes messy category columns (rules first, then the model on distinct values only) through a reviewable mapping file. |
-| `mcp_tool_wrapper.py` | Exposes plain Python functions as an MCP server over stdio, supporting both the older handshake style and the newer stateless style. |
+| `mcp_tool_wrapper.py` | Exposes plain Python functions as an MCP server over stdio, using the stateless MCP revision 2026-07-28 |
 
 ## Quick Start
 
