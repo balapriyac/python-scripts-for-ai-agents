@@ -23,3 +23,31 @@ Take the ~boring~ simple automation scripts you already have (file mover, CSV su
 | `smart_value_normalizer.py` | Standardizes messy category columns (rules first, then the model on distinct values only) through a reviewable mapping file. |
 | `mcp_tool_wrapper.py` | Exposes plain Python functions as an MCP server over stdio, supporting both the older handshake style and the newer stateless style. |
 
+## Quick Start
+
+Say you have all the scripts in a `scripts` folder:
+
+```bash
+# See each script work with built-in sample data (no key, no network)
+python scripts/smart_file_sorter.py --demo
+python scripts/csv_profiler_agent.py --demo
+python scripts/log_root_cause_analyzer.py --demo
+python scripts/smart_value_normalizer.py --demo
+python scripts/mcp_tool_wrapper.py --demo
+
+# Real use, with a local model
+python scripts/smart_file_sorter.py ~/Downloads --dest ~/Sorted --provider openai --model llama3.1
+python scripts/smart_file_sorter.py ~/Downloads --dest ~/Sorted --provider openai --model llama3.1 --apply
+python scripts/smart_file_sorter.py --undo ~/Sorted/sort_log.json
+
+python scripts/csv_profiler_agent.py sales.csv "Total revenue by region?"
+python scripts/log_root_cause_analyzer.py app.log --alert-threshold 50 --webhook https://hooks.example/abc
+
+python scripts/smart_value_normalizer.py customers.csv --column city          # proposes a mapping file
+python scripts/smart_value_normalizer.py customers.csv --column city --apply  # writes customers.clean.csv
+
+python scripts/mcp_tool_wrapper.py --tools my_tools.py --print-config
+```
+
+Each script supports `-h` / `--help` for the full list of options. The model scripts share the options `--mock`, `--provider {anthropic,openai}`, `--model` and `--base-url`.
+
